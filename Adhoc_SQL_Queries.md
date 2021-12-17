@@ -1,0 +1,1 @@
+This page contains adhoc SQL queries
