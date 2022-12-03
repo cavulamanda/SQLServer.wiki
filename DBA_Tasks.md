@@ -9,6 +9,8 @@ DENY VIEW ANY DATABASE TO [PUBLIC]
 select * from sys.fn_my_permissions(null,'server')
 
 select * from sys.fn_my_permissions('ca_projects','database')
+
+select * from sys.fn_my_permissions('vw_t1','object')
 ```
 
 ## 3.Execute as a specific user to check their permissions
