@@ -19,3 +19,7 @@ select * from sys.fn_my_permissions('ca_projects','database')
 revert --rollback to original user
 select user
 ```
+## 4. Revoke all permissions dynamically
+```sql
+EXEC sp_MSforeachtable @command1 = 'REVOKE SELECT on ? TO [Role] AS [dbo]'
+```
