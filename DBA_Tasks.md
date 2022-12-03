@@ -10,3 +10,12 @@ select * from sys.fn_my_permissions(null,'server')
 
 select * from sys.fn_my_permissions('ca_projects','database')
 ```
+
+## 3.Execute as a specific user to check their permissions
+```sql
+execute as user= 'user1_DBOnly'
+select user
+select * from sys.fn_my_permissions('ca_projects','database')
+revert --rollback to original user
+select user
+```
