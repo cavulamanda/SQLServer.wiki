@@ -7,4 +7,6 @@ DENY VIEW ANY DATABASE TO [PUBLIC]
 ## 2.Check the user server permissions
 ```sql
 select * from sys.fn_my_permissions(null,'server')
+
+select * from sys.fn_my_permissions('ca_projects','database')
 ```
