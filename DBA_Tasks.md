@@ -4,3 +4,7 @@ All the DBA tasks are covered here
 ```sql
 DENY VIEW ANY DATABASE TO [PUBLIC]
 ```
+## 2.Check the user server permissions
+```sql
+select * from sys.fn_my_permissions(null,'server')
+```
