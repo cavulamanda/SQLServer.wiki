@@ -49,11 +49,16 @@ SELECT
 	 FOR XML PATH('')
     )
 	, 1, 1, '')
-	+CHAR(10)+');'
+	+CHAR(10)+')
+	
+	WITH(  DATA_SOURCE = sql_prod_db )
+	
+	;'
 FROM information_schema.tables t1
 where table_type = 'BASE TABLE' and Table_Name = @TableName
 GROUP BY [table_schema],[table_Name]
 
+exec (@sep)
 print(@sep)
 END
 
