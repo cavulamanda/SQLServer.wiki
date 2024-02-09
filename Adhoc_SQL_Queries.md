@@ -37,10 +37,13 @@ BEGIN
 DECLARE @sep NVARCHAR(max) = ', ';  -- or you can use CHAR(13)+CHAR(10)
 SELECT
 
-  @sep = 'create external table '+ quotename(Table_Name)+ '('+Char(10)
+  @sep = concat('create external table ',quotename(table_schema),'.',quotename(Table_Name), '(',Char(10))
  + STUFF(
     (
-	SELECT ',' + quotename(COLUMN_NAME)+' ' +case when DATA_TYPE in ('char','nvarchar','varchar') then concat(data_type,'(',CHARACTER_MAXIMUM_LENGTH, ')') else DATA_TYPE end+CHAR(10)
+	SELECT ',' + quotename(COLUMN_NAME)+' ' +case 
+												when DATA_TYPE in ('char','nvarchar','varchar') then concat(data_type,'(',CHARACTER_MAXIMUM_LENGTH, ')') 
+												when DATA_TYPE in ('decimal') then concat(data_type,'(',Numeric_precision,',',Numeric_scale, ')')
+												else DATA_TYPE end+CHAR(10)
      FROM INFORMATION_SCHEMA.COLUMNS t2
      WHERE t1.table_name = t2.table_name
 	 FOR XML PATH('')
@@ -49,7 +52,7 @@ SELECT
 	+CHAR(10)+');'
 FROM information_schema.tables t1
 where table_type = 'BASE TABLE' and Table_Name = @TableName
-GROUP BY [table_Name]
+GROUP BY [table_schema],[table_Name]
 
 print(@sep)
 END
