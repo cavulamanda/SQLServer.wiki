@@ -1,6 +1,9 @@
 
 ### Query1 : Dynamic XPATH Query exmpale
-below code is useful to query XML document 
+Below code give some example of XPATH code to query xml document.
+
+<details>
+<summary>Show Code</summary>
 
 ```Tsql
 declare @mystring varchar(max), @xml xml
@@ -39,8 +42,15 @@ x.value('*[1]','varchar(100)')				as AllFirstElements			-- dynamic no name requi
 from @xml.nodes('//book') as t(x)
 
 ```
+</details>
+
+
 
 ### Query2: SSIS package- get Connection details
+Below code shows how to query a SSIS package to get connection details.
+
+<details>
+<summary>Show Code</summary>
 
 ```Tsql
 declare @xml xml, @ssispkg varchar(1000)
@@ -59,5 +69,5 @@ concat(a.value('@*:ObjectName[1]','varchar(100)'),'.dtsx') as packagename
 FROM   @xml.nodes('//*:ConnectionManagers/*:ConnectionManager') t(Y)
 cross apply @xml.nodes('/*:Executable') m(a)
 
-
 ```
+</details>
