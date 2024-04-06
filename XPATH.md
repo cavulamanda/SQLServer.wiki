@@ -1,6 +1,8 @@
+
+### Query1 : Dynamic XPATH Query exmpale
 below code is useful to query XML document 
 
-```sql
+```Tsql
 declare @mystring varchar(max), @xml xml
 set @mystring = 
 '<?xml version="1.0" encoding="UTF-8"?>
